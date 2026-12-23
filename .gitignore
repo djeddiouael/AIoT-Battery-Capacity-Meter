@@ -5,6 +5,7 @@ fog/data/
 cloud/cloud_battery.db
 cloud/*.db
 *.db
+*.db-*
 /cloud_battery.db
 /nul
 **/__pycache__/
