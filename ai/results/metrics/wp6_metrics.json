@@ -1,0 +1,158 @@
+{
+  "features": [
+    "v_debut",
+    "v_fin",
+    "pente_mv_min",
+    "i_moy_ma",
+    "t_max_c"
+  ],
+  "random_state": 42,
+  "models": {
+    "linear_regression": {
+      "type": "LinearRegression",
+      "role": "reference_simple",
+      "test": {
+        "mae": 7.994731670750679,
+        "rmse": 9.728587547070383,
+        "r2": 0.574036713714684,
+        "mae_pct_of_range": 14.907200579434418
+      },
+      "classification": {
+        "accuracy": 0.7708333333333334,
+        "precision_macro": 0.7518225293791736,
+        "recall_macro": 0.6509771049244734,
+        "f1_macro": 0.6864636226760276,
+        "confusion_matrix": [
+          [
+            50,
+            24,
+            0
+          ],
+          [
+            21,
+            129,
+            2
+          ],
+          [
+            0,
+            8,
+            6
+          ]
+        ],
+        "labels": [
+          "saine",
+          "degradee",
+          "morte"
+        ]
+      }
+    },
+    "random_forest": {
+      "type": "RandomForestRegressor",
+      "role": "baseline",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 14,
+        "min_samples_leaf": 2
+      },
+      "test": {
+        "mae": 7.755878968824886,
+        "rmse": 9.811609186589525,
+        "r2": 0.5667355376127166,
+        "mae_pct_of_range": 14.461829141944593
+      },
+      "val": {
+        "mae": 8.9420300507465,
+        "rmse": 11.184597419513043,
+        "r2": 0.4845645802445434,
+        "mae_pct_of_range": 16.24642087708303
+      },
+      "classification": {
+        "accuracy": 0.7791666666666667,
+        "precision_macro": 0.8396634426358419,
+        "recall_macro": 0.5850775587617693,
+        "f1_macro": 0.6046542784563455,
+        "confusion_matrix": [
+          [
+            57,
+            17,
+            0
+          ],
+          [
+            24,
+            128,
+            0
+          ],
+          [
+            0,
+            12,
+            2
+          ]
+        ],
+        "labels": [
+          "saine",
+          "degradee",
+          "morte"
+        ]
+      },
+      "n_nodes_total": 120832
+    },
+    "mlp": {
+      "type": "MLPRegressor(64,32)+StandardScaler",
+      "role": "advanced",
+      "params": {
+        "hidden_layer_sizes": [
+          64,
+          32
+        ],
+        "activation": "relu",
+        "alpha": 0.0001,
+        "learning_rate_init": 0.001,
+        "max_iter": 1500,
+        "early_stopping": true,
+        "n_iter_no_change": 60,
+        "n_iter_converged": 442
+      },
+      "test": {
+        "mae": 7.66398600054319,
+        "rmse": 9.617117101278312,
+        "r2": 0.5837421905439737,
+        "mae_pct_of_range": 14.290482939666585
+      },
+      "val": {
+        "mae": 9.053050369200685,
+        "rmse": 11.205709850334292,
+        "r2": 0.4826168364068453,
+        "mae_pct_of_range": 16.44812930450706
+      },
+      "classification": {
+        "accuracy": 0.7708333333333334,
+        "precision_macro": 0.834901625320787,
+        "recall_macro": 0.586127480864323,
+        "f1_macro": 0.6249906092705282,
+        "confusion_matrix": [
+          [
+            50,
+            24,
+            0
+          ],
+          [
+            20,
+            132,
+            0
+          ],
+          [
+            0,
+            11,
+            3
+          ]
+        ],
+        "labels": [
+          "saine",
+          "degradee",
+          "morte"
+        ]
+      },
+      "n_params": 2497
+    }
+  }
+}

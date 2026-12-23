@@ -1,0 +1,19 @@
+{
+  "quantization": "int8 symetrique par tenseur (weight-only), biais float32",
+  "architecture": "5-64-32-1 ReLU",
+  "n_params": 2497,
+  "mae_before_quant": 7.66398600054319,
+  "mae_after_quant": 7.6759502232869465,
+  "mae_degradation_points": 0.011964222743756636,
+  "max_abs_pred_diff": 0.37113863602525043,
+  "model_size_bytes": {
+    "float32_est": 9988,
+    "int8_est": 2788,
+    "npz_file": 6138,
+    "c_header": 12644
+  },
+  "classification_after_quant": {
+    "accuracy": 0.7625
+  },
+  "elapsed_s": 1.56
+}

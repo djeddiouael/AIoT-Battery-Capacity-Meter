@@ -1,0 +1,27 @@
+scenario,metric,value,unit,label,source
+S1,latency_e2e_mean_ms,2043.4229,ms,M,bench MQTT+REST
+S1,latency_e2e_std_ms,10.6167,ms,M,bench
+S2,latency_e2e_mean_ms,18.8353,ms,M,bench MQTT+REST
+S2,latency_e2e_std_ms,17.3847,ms,M,bench
+S3,latency_e2e_mean_ms,4.6557,ms,M,bench MQTT+REST
+S3,latency_e2e_std_ms,1.9375,ms,M,bench
+S1,mae_soh,7.664,pts,M,test_set_240
+S2,mae_soh,7.664,pts,M,test_set_240
+S3,mae_soh,7.676,pts,M,test_set_240_int8
+S1,model_size_bytes,80378.0,B,M,artefact deploye
+S1,inference_latency_ms,0.177,ms,M,PC/Wokwi
+S2,model_size_bytes,80378.0,B,M,artefact deploye
+S2,inference_latency_ms,0.177,ms,M,PC/Wokwi
+S3,model_size_bytes,3300.0,B,M,artefact deploye
+S3,inference_latency_ms,0.0167,ms,M,PC/Wokwi
+S1,network_kB_per_min,8.707,Ko/min,M,comptage payload MQTT
+S2,network_kB_per_min,7.1053,Ko/min,M,comptage payload MQTT
+S3,network_kB_per_min,4.0949,Ko/min,M,comptage payload MQTT
+S1,energy_edge_mWh_per_day,9599.8764,mWh/j,E,"P=0,4W actif WiFi, duty cycle inference 2,3ms/180s"
+S2,energy_edge_mWh_per_day,9599.8764,mWh/j,E,"P=0,4W actif WiFi, duty cycle inference 2,3ms/180s"
+S3,energy_edge_mWh_per_day,9600.0,mWh/j,E,"P=0,4W actif WiFi, duty cycle inference 2,3ms/180s"
+S1,robustness_offline,0.0,-,M,depend du cloud
+S2,robustness_offline,1.0,-,M,tampon SQLite synced
+S3,robustness_offline,1.0,-,M,inference locale
+robustness,recovery_time_s,30.08,s,M,"coupure broker 12s, 5 msgs"
+robustness,msgs_recovered,5.0,-,M,apres restart broker

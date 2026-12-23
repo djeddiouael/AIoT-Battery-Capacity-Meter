@@ -1,0 +1,23 @@
+# Dependances racine - Equipe 09 AIoT Battery Capacity Meter
+# Services Fog/Cloud ont leurs propres requirements.txt (fog/fog_service, cloud)
+
+# IA / donnees
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+joblib>=1.3.2
+matplotlib>=3.8
+
+# MQTT (simulateurs et tests)
+paho-mqtt>=2.1
+
+# Broker MQTT local de test (optionnel, sans Docker)
+amqtt>=0.12
+
+# API Cloud (aussi dans cloud/requirements.txt)
+fastapi>=0.111
+uvicorn>=0.29
+pydantic>=2.7
+
+# Tests
+pytest>=8.0

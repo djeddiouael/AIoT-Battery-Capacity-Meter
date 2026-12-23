@@ -1,0 +1,11 @@
+{
+  "trained_at": "2026-12-22T17:22:35",
+  "train_s": 7.5,
+  "models": {
+    "mlp_pipeline": "ai/models/advanced/model_mlp.joblib",
+    "mlp_fog": "fog/models/model_fog.joblib",
+    "mlp_cloud": "cloud/models/model_cloud.joblib",
+    "rf_baseline": "ai/models/baseline/model_rf.joblib"
+  },
+  "best_model": "mlp"
+}

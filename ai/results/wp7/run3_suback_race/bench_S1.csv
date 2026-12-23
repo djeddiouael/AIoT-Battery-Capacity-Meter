@@ -1,0 +1,17 @@
+scenario,metric,value,seq
+S1,latency_e2e_ms,2049.12,0
+S1,latency_e2e_ms,2051.64,1
+S1,latency_e2e_ms,2046.89,2
+S1,latency_e2e_ms,2045.87,3
+S1,latency_e2e_ms,2047.84,4
+S1,latency_e2e_ms,2075.67,5
+S1,latency_e2e_ms,2043.64,6
+S1,latency_e2e_ms,2043.1,7
+S1,latency_e2e_ms,2041.45,8
+S1,latency_e2e_ms,2046.03,9
+S1,latency_e2e_ms,2059.36,10
+S1,latency_e2e_ms,2056.76,11
+S1,latency_e2e_ms,2050.49,12
+S1,latency_e2e_ms,2041.99,13
+S1,net_bytes_fenetre,2500.9,-1
+S1,net_bytes_soh,1955.5,-1

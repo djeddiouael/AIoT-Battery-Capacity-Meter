@@ -1,0 +1,15 @@
+# Controle d'acces (ACL) - Equipe 09
+# L'Edge ecrit sur edge/# et lit fog/#
+# Le Fog lit et ecrit sur toute l'arborescence de l'equipe
+# Le Dashboard lit tout et ecrit uniquement sur fog/commande
+
+user edge09
+topic write m2i2a/equipe09/edge/#
+topic read m2i2a/equipe09/fog/#
+
+user fog09
+topic readwrite m2i2a/equipe09/#
+
+user dashboard09
+topic read m2i2a/equipe09/#
+topic write m2i2a/equipe09/fog/commande

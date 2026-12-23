@@ -1,0 +1,27 @@
+=== Test securite MQTT live - broker 127.0.0.1:1883 (mqtt) et 127.0.0.1:18883 (mqtts) ===
+
+PASS A1 - Connexion anonyme refusee (allow_anonymous false) [rc=Not authorized]
+PASS A2 - Mot de passe incorrect refuse [rc=Not authorized]
+PASS A3 - edge09 + bon mot de passe accepte [rc=Success]
+PASS A4 - Utilisateur inexistant refuse [rc=Not authorized]
+PASS B1 - edge09 publie edge/telemetrie (livre = autorise)
+PASS B2 - edge09 publie fog/soh (non livre = refuse)
+PASS B3 - edge09 souscrit fog/# (SUBACK 0 = autorise)
+PASS B4 - edge09 souscrit edge/# : message edge NON livre (ACL read)
+PASS B5 - fog09 publie fog/soh (livre = autorise)
+PASS B6 - fog09 publie edge/telemetrie (livre = autorise)
+PASS B7 - fog09 souscrit edge/# (autorise)
+PASS B8 - dashboard09 souscrit # (autorise)
+PASS B9 - dashboard09 publie fog/commande (livre = autorise)
+PASS B10 - dashboard09 publie edge/telemetrie (non livre = refuse)
+PASS B11 - Controle positif : dashboard09 lit edge/# et recoit le message de fog09 (delivery check operationnel)
+PASS C1 - TLS + CA de confiance + credentials valides (accepte) [rc=Success]
+PASS C2 - TLS + mauvaise CA (rejet) [rc=EXC:SSLCertVerificationError]
+INFO C3 - TLS CERT_NONE: connecte=True (chiffrement actif, authentification du pair NON verifiee)
+PASS C4 - TLS + mauvais mot de passe (refuse) [rc=Not authorized]
+PASS C5 - TLS anonyme (refuse) [rc=Not authorized]
+PASS C6 - Plaintext sur port TLS 8883 (refuse) [rc=None]
+PASS C7 - TLS : fog09 publie fog/soh (livre = autorise)
+PASS C8 - TLS : edge09 publie fog/soh (non livre = refuse ACL)
+
+=== RESUME : 23/23 PASS, 0 FAIL ===

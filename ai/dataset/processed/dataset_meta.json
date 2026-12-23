@@ -1,0 +1,29 @@
+{
+  "description": "Dataset SoH Li-ion 100% simule (modele physique documente)",
+  "synthetic": true,
+  "n_cells": 800,
+  "n_samples": 1600,
+  "cleaning": {
+    "n_initial": 1600,
+    "n_nan_dropped": 0,
+    "n_duplicates_dropped": 0,
+    "n_invalid_dropped": 0,
+    "n_final": 1600,
+    "n_cells": 800
+  },
+  "split": {
+    "train": 1120,
+    "val": 240,
+    "test": 240
+  },
+  "features": [
+    "v_debut",
+    "v_fin",
+    "pente_mv_min",
+    "i_moy_ma",
+    "t_max_c"
+  ],
+  "target": "soh_pct",
+  "seed": 20261222,
+  "q_nom_mah": 4800.0
+}

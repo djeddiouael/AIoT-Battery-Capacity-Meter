@@ -1,0 +1,20 @@
+# Secrets et donnees sensibles - ne jamais committer
+fog/mosquitto/config/passwd
+fog/mosquitto/config/certs/
+fog/data/
+cloud/cloud_battery.db
+cloud/*.db
+*.db
+/cloud_battery.db
+/nul
+**/__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+# modeles volumineux regenerables (les .joblib de service sont gardes)
+ai/models/baseline/
+ai/models/advanced/
+ai/models/quantized/*.npz
+_extracted/
+dashboard*.png
+edge/src/*.h.bak

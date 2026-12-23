@@ -1,0 +1,744 @@
+
+RÉPUBLIQUE ALGÉRIENNE DÉMOCRATIQUE ET POPULAIRE
+Ministère de l'Enseignement Supérieur et de la Recherche Scientifique
+Université M'Hamed Bougara – Boumerdes (UMBB)
+Faculté des Sciences  |  Département d'Informatique
+Laboratoire LIMOSE
+Niveau / Spécialité
+Master 2 professionnalisant – Intelligence Artificielle Appliquée (I2A), filière Informatique
+Module
+Systèmes Embarqués et IoT (UEM) – Semestre 3 – Coefficient 2, Crédit 4
+Année universitaire
+2026 – 2027
+Enseignant responsable
+Dr. Djerbi – Docteur d'État en informatique, Laboratoire LIMOSE
+Nature de l'évaluation
+Projet (homework) obligatoire et noté, intégré au contrôle continu
+Contact et dépôt des livrables
+r.djerbi@univ-boumerdes.dz
+Version du document
+Version 2 (15 oct..obre 2026) : ajout de l'Annexe F, guide de simulation et de connexion Edge – Fog – Cloud
+
+PROJET HOMEWORK OBLIGATOIRE
+Conception d'un système AIoT innovant : de la mesure à l'intelligence, de l'Edge au Cloud
+Cahier des charges – Systèmes embarqués, IoT et IA appliquée (Edge · Fog · Cloud · machines virtuelles)
+Dates clés
+Étape
+Date
+Constitution des équipes et dépôt de la fiche d'inscription (Annexe A)
+Dimanche 1er novembre 2026
+Jalon 1 : fiche projet (problème, idée, état de l'art préliminaire, Gantt initial)
+Dimanche 15 novembre 2026
+Jalon 2 : architecture Edge/Fog/Cloud et premier prototype en simulation
+Dimanche 6 décembre 2026
+Jalon 3 : pipeline IA fonctionnel et communication MQTT opérationnelle
+Dimanche 20 décembre 2026
+Remise finale du ZIP par e-mail (une seule version)
+Dimanche 3 janvier 2027, 23h59
+Démonstrations en direct sur PC
+Du dimanche 10 au jeudi 14 janvier 2027
+Ces dates sont indicatives : elles pourront être ajustées selon le calendrier universitaire (périodes d'examens et de vacances). Toute modification sera annoncée par l'enseignant.
+1. Contexte et objectifs
+Ce module forme à la conception de systèmes embarqués intelligents dans des environnements connectés. Les séances de TP se déroulent surtout en simulation, car le matériel est limité pour une cohorte nombreuse. Ce projet complète les séances : il oblige chaque équipe à maîtriser de bout en bout une chaîne AIoT réelle et à produire un travail pouvant devenir un sujet de PFE, une publication scientifique ou une startup.
+À l'issue du projet, l'étudiant doit être capable de :
+programmer un nœud ESP32/NodeMCU qui collecte des données et exécute des tâches temps réel (FreeRTOS) ;
+concevoir une architecture complète Edge – Fog – Cloud et justifier le placement de chaque fonction ;
+faire communiquer les couches par des protocoles adaptés (MQTT, HTTP/REST) de façon sécurisée ;
+stocker, visualiser et préparer les données pour l'IA ;
+entraîner, compresser, déployer et évaluer quantitativement un modèle d'IA sur chaque couche (TinyML sur l'Edge, inférence sur le Fog, entraînement sur le Cloud) ;
+planifier un projet (diagramme de Gantt), le documenter et le défendre à l'oral.
+2. Organisation : cadre imposé, thème libre
+Le projet combine deux logiques : le cadre technique est imposé (exigences, architecture, livrables, barème), tandis que le thème applicatif est choisi par l'équipe. Cette formule garantit des travaux comparables pour la notation, sans brider l'innovation.
+2.1 Équipes
+Une équipe compte de 4 à 6 étudiants. Des membres de groupes différents peuvent s'associer.
+Chaque équipe désigne un chef de projet, interlocuteur unique de l'enseignant et seul expéditeur du livrable final.
+Les rôles recommandés : firmware/RTOS, communication et broker, données et stockage, IA, architecture et infrastructure (VM/Docker), documentation et business. Chaque membre doit pouvoir expliquer l'ensemble du projet.
+2.2 Choix du thème
+Le thème est libre, à condition de répondre à un problème réel nécessitant de l'IA au plus près du terrain. Domaines suggérés :
+Agriculture de précision
+irrigation, maladies des plantes, serre intelligente, élevage
+Industrie 4.0
+maintenance prédictive, contrôle qualité, sécurité des opérateurs, énergie d'un atelier
+Énergie et bâtiment
+smart home, smart building, microgrid, optimisation de consommation
+Santé et bien-être
+surveillance de patients, détection de chutes, qualité de l'air intérieur
+Mobilité et logistique
+flotte, chaîne du froid, stationnement, détection de comportements de conduite
+Environnement
+qualité de l'eau et de l'air, détection d'incendies, gestion des déchets
+Un thème hors liste est accepté s'il est validé par l'enseignant. Deux équipes ne peuvent pas traiter exactement le même sujet : le premier dépôt de fiche d'inscription fait foi, et un registre des thèmes sera tenu par l'enseignant.
+2.3 Deux voies d'innovation (non exclusives)
+Voie
+Ce que l'équipe ajoute
+Pour qui
+Recherche
+Question de recherche, hypothèses, état de l'art d'au moins 10 références, protocole expérimental reproductible, résultats avec répétitions, limites, revue ou conférence visée.
+Équipes visant un PFE de recherche ou une publication
+Startup
+Dossier d'entreprise : étude de marché, clients ciblés, ROI client, Business Model Canvas, MVP (Annexe C).
+Équipes visant un produit ou une entreprise
+3. Exigences techniques obligatoires
+Toutes les équipes doivent satisfaire les exigences ci-dessous, qui couvrent les six chapitres du programme. Le volet IA (E7) est le cœur du projet et fait l'objet de la section 4.
+Id
+Exigence minimale
+Chap.
+Preuve attendue
+E1
+Problématique, utilisateurs cibles, contraintes embarquées (énergie, mémoire, latence, coût) ; justification du choix d'un système embarqué plutôt qu'une solution classique.
+I
+Sections 1 et 2 du rapport
+E2
+Firmware structuré en au moins 3 tâches FreeRTOS (acquisition, traitement/inférence, communication), échanges par file ou sémaphore, au moins une interruption ou un timer ; justification des périodes et priorités.
+II
+Code, chronogramme des tâches
+E3
+Acquisition d'au moins 3 capteurs (réels ou simulés), prétraitement (filtrage, normalisation), données structurées (JSON ou CSV) et horodatées.
+III
+Code, extrait de données
+E4
+Schéma d'architecture Edge – Fog – Cloud : topologie, flux de données, justification du placement des fonctions (latence, bande passante, sécurité).
+IV
+Schéma et section 3 du rapport
+E5
+Communication MQTT avec broker (ex. Mosquitto) : topics hiérarchisés, QoS justifié ; une interface HTTP/REST ; sécurisation (TLS ou authentification avec contrôle d'accès). Options de liaison : Annexe F.4.
+V
+Configuration, journaux, captures
+E6
+Stockage (SQLite, MySQL, MongoDB ou InfluxDB) sur le Fog ou le Cloud et tableau de bord (Node-RED, Grafana, Streamlit ou Matplotlib).
+VI
+Captures et scripts
+E7
+IA embarquée et distribuée : modèle entraîné, compressé, déployé sur au moins deux couches, avec étude comparative chiffrée (section 4 ; mise en œuvre : Annexe F.6).
+VI et IV
+Notebooks, résultats, rapport
+E8
+Simulation reproductible (Wokwi, Tinkercad ou équivalent) avec instructions d'exécution ; le projet doit fonctionner sans matériel physique.
+Tous
+Lien public, README
+4. Volet IA et architecture Edge – Fog – Cloud (cœur du projet)
+4.1 Rôle de chaque couche
+L'équipe doit implémenter les trois couches, même sous forme simulée, et attribuer à chacune des fonctions d'IA précises.
+Couche
+Fonctions d'IA attendues
+Réalisation en simulation
+Matériel réel (bonus)
+Edge (nœud capteur)
+Prétraitement, détection d'anomalie ou classification légère (TinyML), modèle quantifié (int8), décision immédiate.
+ESP32 sous Wokwi ; modèle exporté en C (TensorFlow Lite Micro, emlearn, micromlgen, Edge Impulse). À défaut, émulation des contraintes (taille, RAM, latence) sous Python, justifiée dans le rapport.
+NodeMCU/ESP32, Arduino
+Fog (passerelle locale)
+Inférence plus lourde (scikit-learn, ONNX, CNN léger), fusion multi-capteurs, agrégation, décision locale, tampon en cas de coupure réseau.
+Machine virtuelle Linux (VirtualBox, WSL2) ou conteneurs Docker : Mosquitto, Node-RED et service d'inférence.
+Raspberry Pi 3
+Cloud (plateforme centrale)
+Entraînement et ré-entraînement, gestion du jeu de données, versionnement des modèles, tableau de bord global, détection de dérive.
+VM locale ou cloud gratuit, Google Colab, Docker Compose, API REST (FastAPI ou Flask).
+VM sur un cloud public (offre gratuite)
+4.2 Étude comparative obligatoire
+Chaque équipe compare au moins trois scénarios de placement de l'inférence : (S1) tout-Cloud, (S2) Fog, (S3) Edge ; elle peut ajouter un scénario hybride. Les mesures sont faites en simulation et reportées dans un tableau chiffré, accompagné de graphiques et d'une discussion.
+Métrique
+Ce qu'il faut mesurer ou estimer
+Qualité du modèle
+Précision, rappel, F1 (ou erreur moyenne en régression), sur un jeu de test séparé.
+Latence
+Délai de bout en bout, de la mesure à la décision (ms), avec moyenne et écart-type sur plusieurs répétitions.
+Ressources embarquées
+Taille du modèle (Ko), mémoire RAM et Flash utilisées, temps d'inférence.
+Réseau
+Volume de données transmis (octets par minute) selon le scénario.
+Énergie
+Consommation estimée du nœud (mAh ou mW), avec la méthode d'estimation expliquée.
+Robustesse
+Comportement en cas de coupure du réseau, de perte de messages ou de panne du broker.
+Coût
+Coût matériel et d'infrastructure estimé (en DA) pour chaque scénario.
+La conclusion doit recommander un placement des fonctions entre Edge, Fog et Cloud et justifier ce compromis par les mesures.
+4.3 Cycle de vie du modèle
+Données : jeu de données public ou généré par la simulation, au moins 1 000 échantillons, source et méthode de génération documentées, séparation entraînement/validation/test sans fuite de données.
+Modélisation : une référence simple (baseline) et un modèle plus avancé, avec comparaison.
+Compression : quantification, élagage ou distillation pour le déploiement Edge, avec la perte de précision mesurée.
+Déploiement : chaque modèle placé sur sa couche (Edge, Fog, Cloud), avec le mode de livraison du modèle (fichier, MQTT, API).
+Supervision : surveillance de la qualité des prédictions et critère de ré-entraînement.
+4.4 Pistes d'innovation (non obligatoires, valorisées)
+Délestage dynamique (offloading) : décider à l'exécution si l'inférence se fait sur l'Edge, le Fog ou le Cloud selon la charge, la latence et la batterie.
+Apprentissage fédéré ou ré-entraînement continu avec mise à jour du modèle à distance (OTA).
+Cadence d'échantillonnage adaptative pilotée par l'IA pour économiser l'énergie.
+Détection de dérive de données, jumeau numérique, explicabilité embarquée.
+Sécurité AIoT : détection d'intrusion ou d'anomalies sur le trafic MQTT.
+5. Simulation, outils et matériel
+Simulation obligatoire : Wokwi, Tinkercad Circuits, ou tout simulateur équivalent au choix de l'équipe, avec lien public vers le projet.
+Outils conseillés : Arduino IDE ou PlatformIO, FreeRTOS, Mosquitto, Node-RED, Grafana, Docker ou VirtualBox, Python (scikit-learn, TensorFlow/TFLite, PyTorch/ONNX), Google Colab, GitHub.
+Matériel réel : facultatif et valorisé par un bonus. Les équipes sans matériel ne sont pas pénalisées. Une démonstration sur matériel réel doit être documentée (photos, vidéo, schéma de câblage).
+Annexe F : limites de la simulation, règles autorisées, connexion de l'Edge simulé au Fog et au Cloud, et mise en œuvre du TinyML en simulation. Elle est à lire avant de commencer.
+L'enseignant peut prêter ponctuellement un Raspberry Pi 3, une carte Arduino ou un NodeMCU pour une séance de validation, selon disponibilité.
+6. Planification : diagramme de Gantt
+Chaque équipe établit un diagramme de Gantt couvrant la période du 1er novembre 2026 au 14 janvier 2027, avec un outil libre au choix (GanttProject, Excel, Notion, TeamGantt, Mermaid…). Le diagramme doit contenir :
+au moins 15 tâches regroupées en lots de travail, chacune avec une durée, un responsable et ses dépendances ;
+les jalons J0 à J3 et la remise finale, ainsi que le chemin critique ;
+une version initiale (remise au Jalon 1) et une version finale « prévu contre réalisé », avec un court paragraphe d'analyse des écarts.
+Lots de travail indicatifs :
+Lot
+Contenu
+Période indicative
+WP1
+Cadrage, choix du thème, état de l'art
+1 – 15 novembre
+WP2
+Conception de l'architecture Edge/Fog/Cloud
+15 novembre – 6 décembre
+WP3
+Firmware, RTOS et acquisition des capteurs
+15 novembre – 6 décembre
+WP4
+Communication, broker et sécurité
+29 novembre – 20 décembre
+WP5
+Stockage et tableaux de bord
+29 novembre – 20 décembre
+WP6
+IA : données, modèle, compression, déploiement
+22 novembre – 27 décembre
+WP7
+Expérimentations et étude comparative
+13 – 30 décembre
+WP8
+Rapport, vidéo, dépôt de code
+13 décembre – 3 janvier
+WP9
+Dossier startup (si concerné)
+22 novembre – 27 décembre
+WP10
+Préparation de la démonstration
+27 décembre – 10 janvier
+7. Livrables et règles de remise
+7.1 Contenu de l'archive ZIP
+Le livrable est une seule archive ZIP nommée SEI2027_Equipe-XX.zip, respectant l'arborescence suivante :
+Dossier
+Contenu obligatoire
+00_Equipe
+Fiche d'équipe et tableau des contributions (Annexe E), déclaration d'usage des outils d'IA générative.
+01_Rapport
+Rapport au format PDF, de 15 à 25 pages hors annexes, au format article scientifique (plan en Annexe B).
+02_Code_Source
+Sous-dossiers edge/, fog/, cloud/ et ia/ ; fichier README expliquant l'installation et l'exécution ; requirements.txt, docker-compose.yml ou équivalent ; notebooks d'entraînement ; code commenté et exécutable.
+03_Simulation
+Fichier texte avec les liens publics Wokwi/Tinkercad ; fichiers du projet (diagram.json, sketch) ; captures d'écran ; preuves de la chaîne Edge – Fog – Cloud (journaux du broker, journaux Docker, capture réseau, vidéo) selon l'Annexe F.2.
+04_Donnees
+Jeu de données ou script de génération ; description des variables et de la méthode de collecte.
+05_Planification
+Diagramme de Gantt initial et final (PDF) et fichier source.
+06_Presentation
+Diaporama de soutenance au format PowerPoint/PDF.
+07_Video
+Vidéo de démonstration de 3 à 5 minutes, ou lien d'accès dans un fichier texte.
+08_Startup (si concerné)
+Étude de marché, ROI client, BMC, MVP (Annexe C).
+09_Materiel_reel (bonus)
+Photos, schéma de câblage, vidéo, journal de mesures sur matériel physique.
+7.2 Règles d'envoi
+Destinataire : r.djerbi@univ-boumerdes.dz. Objet exact : [M2-I2A][SEI][PROJET]-Equipe XX. Les autres membres de l'équipe sont placés en copie.
+Une seule version, un seul envoi : la première version reçue est la seule prise en compte. Aucun renvoi, aucune correction et aucun complément ne seront acceptés, y compris pour une pièce oubliée ou un lien défectueux. Les équipes vérifient donc leur archive avec la liste de contrôle de l'Annexe D avant d'envoyer.
+Date limite : dimanche 3 janvier 2027 à 23h59 (heure d'Alger). L'heure de réception du message fait foi ; un envoi tardif n'est pas pris en compte.
+Taille de l'archive : 20 Mo au maximum. Les fichiers lourds (vidéos, jeux de données) sont déposés sur un lien (Google Drive, GitHub, Zenodo) indiqué dans le README, avec un accès ouvert et sans modification après la date limite.
+L'archive ne contient aucun exécutable (.exe) ni aucun mot de passe.
+7.3 Démonstration
+Chaque équipe présente son projet en démonstration directe sur PC (10 minutes), suivie de questions (5 à 8 minutes), du dimanche 10 au jeudi 14 janvier 2027. L'ordre de passage sera publié à l'avance. La démonstration montre : le fonctionnement nominal, l'injection d'une anomalie ou d'une panne, et la comparaison des scénarios Edge/Fog/Cloud. Tous les membres prennent la parole et répondent individuellement.
+8. Évaluation
+Le projet est noté sur 20 et intégré à la note de contrôle continu du module (40 % de la note finale, le reste étant l'examen semestriel en présentiel).
+Critère
+Points
+Ce qui est évalué
+Problématique, état de l'art, cahier des charges de l'équipe
+2
+Pertinence du problème, rigueur du cadrage (E1)
+Architecture Edge – Fog – Cloud
+4
+Qualité de la conception, justification du placement, usage de VM ou conteneurs (E4)
+Firmware temps réel, acquisition et communication
+3
+FreeRTOS, capteurs, MQTT, REST, sécurité (E2, E3, E5)
+IA : données, modèle, déploiement et étude comparative
+6
+Qualité des données, modèles, compression, mesures et analyse des scénarios (E7)
+Stockage et visualisation
+1
+Base de données et tableau de bord (E6)
+Rapport, Gantt et reproductibilité
+2
+Clarté, qualité scientifique, code exécutable, README (E8)
+Démonstration et soutenance
+2
+Maîtrise du sujet, clarté, réponses individuelles
+Total
+20
+
+Points bonus
+Bonus
+Points
+Condition
+Innovation (originalité de l'idée et de la méthode)
+0 à 2
+Idée nouvelle ou approche originale, argumentée par l'état de l'art et validée par les résultats
+Réalisation sur matériel réel
+0 à 1
+Prototype physique documenté et démontré
+Dossier startup complet (Annexe C)
+0 à 1
+Étude de marché, ROI, BMC et MVP cohérents et chiffrés
+La note finale du projet est plafonnée à 20/20. Aucune pénalité n'est appliquée aux équipes qui n'utilisent pas de matériel réel.
+Note individuelle
+La note d'équipe sert de base. La note individuelle peut être ajustée de ± 3 points au maximum selon la soutenance (questions individuelles), le tableau des contributions et l'historique du dépôt de code (commits).
+9. Intégrité académique et usage de l'IA générative
+L'usage d'outils d'IA générative est autorisé s'il est déclaré (outil, usage, parties concernées) dans une déclaration jointe au dossier. L'étudiant doit être capable d'expliquer et de modifier tout code ou texte qu'il présente.
+Le code et les textes sont comparés entre les équipes. Le plagiat, la reprise non citée d'un travail existant ou la fabrication de résultats entraînent la note zéro pour les membres concernés.
+Toute source (article, jeu de données, bibliothèque, dépôt de code) est citée dans les références.
+Un historique de commits régulier et réparti entre les membres est attendu.
+Annexe A – Fiche d'inscription de l'équipe
+À renvoyer par e-mail avant le dimanche 1er novembre 2026.
+Nom et numéro de l'équipe
+
+Chef de projet (nom, e-mail, téléphone)
+
+Membres
+N°
+Nom &amp; Prénom
+Gr
+matricule
+e-mail
+1
+
+
+
+
+2
+
+
+
+
+3
+
+
+
+
+4
+
+
+
+
+5
+
+
+
+
+6
+
+
+
+
+
+Titre provisoire du projet
+
+Domaine d'application
+
+Problème réel visé et public cible
+
+Idée innovante envisagée
+
+Voie choisie
+☐ Recherche     ☐ Startup     ☐ Les deux
+Matériel
+☐ Simulation uniquement     ☐ Simulation et matériel réel
+Simulateurs et outils prévus
+
+Annexe B – Plan type du rapport
+Partie
+Contenu
+Page de garde et résumé
+Titre, équipe, résumé de 200 mots en français et en anglais, mots-clés.
+1. Introduction
+Contexte, problématique, objectifs, contributions de l'équipe.
+2. État de l'art
+Travaux liés (au moins 10 références récentes), positionnement, ce qui est nouveau.
+3. Conception
+Exigences, architecture Edge/Fog/Cloud, choix matériels et logiciels, schémas.
+4. Implémentation
+Firmware et tâches RTOS, communication et sécurité, stockage, tableaux de bord.
+5. Volet IA
+Données, modèles, compression, déploiement par couche.
+6. Expérimentations
+Protocole, résultats chiffrés étiquetés [M], [I] ou [E], étude comparative des scénarios, discussion, encadré « Limites de la simulation » (Annexe F.8).
+7. Innovation et perspectives
+Apports, limites, suite possible : PFE, publication, startup.
+8. Conclusion
+Bilan et recommandation de placement des fonctions.
+Références
+Style homogène (IEEE ou APA).
+Annexes
+Gantt, tableau des contributions, déclaration d'usage des outils d'IA, extraits de code.
+Annexe C – Dossier startup (voie Startup)
+Élément
+Contenu attendu
+Problème et proposition de valeur
+Le problème vécu par le client, la solution AIoT, le bénéfice mesurable.
+Clients ciblés
+Segments (par exemple cimenteries, exploitations agricoles, PME), persona, décideur d'achat, entretiens ou sondages réalisés.
+Étude de marché
+Taille du marché (TAM, SAM, SOM) en Algérie, au Maghreb et en Afrique, tendances, concurrents et alternatives, avantage concurrentiel.
+ROI du client
+Gains annuels du client (pannes évitées, énergie économisée, rendement gagné), avec hypothèses chiffrées en DA et sources.
+Coûts annuels (matériel, installation, abonnement, maintenance).
+ROI (%) = (gains annuels − coûts annuels) ÷ investissement initial × 100 ; délai de retour = investissement ÷ gain net annuel.
+Business Model Canvas
+Les 9 blocs : segments, proposition de valeur, canaux, relations clients, sources de revenus, ressources, activités, partenaires, structure de coûts.
+MVP
+Fonctionnalités minimales, hypothèses à valider, indicateurs de réussite (taux de détection, délai de réponse, économie estimée), plan d'un pilote chez un client (lieu, durée, critères de succès).
+Modèle économique
+Prix (vente du matériel, abonnement logiciel), coût de revient du prototype (nomenclature en DA), marge.
+Risques et conformité
+Risques techniques, protection des données, normes, dépendance aux fournisseurs, sécurité &amp; sûreté.
+Feuille de route
+Étapes sur 12 mois : prototype, pilote, première vente, financement visé.
+Annexe D – Liste de contrôle avant envoi
+☐  L'archive ZIP s'ouvre correctement et respecte l'arborescence de la section 7.1.
+☐  Le nom du fichier et l'objet du message respectent le format demandé.
+☐  Les liens Wokwi/Tinkercad, GitHub et Drive sont publics et fonctionnent sans connexion.
+☐  Le README permet à une personne extérieure de reproduire la simulation et les résultats.
+☐  Le code s'exécute depuis une installation propre ; aucune clé secrète n'est incluse.
+☐  Le rapport contient l'étude comparative chiffrée Edge/Fog/Cloud, chaque mesure étant étiquetée [M], [I] ou [E], et l'encadré « Limites de la simulation ».
+☐  Le diagramme de Gantt (initial et final), le tableau des contributions et la déclaration d'usage de l'IA sont présents.
+☐  La taille de l'archive ne dépasse pas 20 Mo.
+☐  Le chef de projet a mis tous les membres en copie.
+Annexe E – Fiche de contributions
+Membre
+Tâches réalisées
+Contribution (%)
+Commits
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+La somme des contributions doit être égale à 100 %.
+Annexe F – Guide de simulation : limites, règles et connexion Edge – Fog – Cloud
+Cette annexe répond à une question simple : peut-on réaliser tout le projet sans matériel ? La réponse est oui, à condition de connaître les limites du simulateur, de les déclarer et de les contourner par la méthode. Le principe directeur est : mesurer ce qui est mesurable, estimer le reste, et dire clairement ce qui relève de quoi.
+F.1 Ce que le simulateur permet et ses limites
+Élément
+En simulation (Wokwi)
+Limite et règle à suivre
+Wi-Fi, MQTT, HTTP
+Oui : le réseau « Wokwi-GUEST » (sans mot de passe) donne accès à Internet par la passerelle publique de Wokwi.
+Sans passerelle privée (payante), l'ESP32 simulé n'atteint pas un serveur installé sur le PC de l'étudiant : voir F.4.
+FreeRTOS
+Oui : tâches, files et sémaphores du cœur Arduino-ESP32.
+Les temps d'exécution sont indicatifs, pas ceux d'une vraie carte.
+Capteurs
+Oui : DHT22, MPU6050, potentiomètre, photorésistance, etc., réglables à la main.
+Les valeurs réglées à la main ne sont pas réalistes : rejouer un jeu de données pour entraîner et tester (F.6).
+TinyML
+Oui, par les deux voies décrites en F.6.
+Le temps d'inférence du simulateur peut différer fortement d'un vrai ESP32 : il est déclaré « indicatif ».
+Énergie
+Non mesurable de façon fiable.
+Estimation par calcul à partir des fiches techniques, avec hypothèses citées.
+Fog et Cloud
+Oui, sur le PC de l'étudiant (VM, WSL2, Docker) ou sur une offre cloud gratuite.
+Prévoir environ 8 Go de RAM pour la VM ; au sein d'une équipe, un seul PC suffit pour héberger le Fog.
+F.2 Règles de la simulation
+Ce qui est autorisé
+Wokwi, Tinkercad ou tout simulateur équivalent pour le nœud Edge ; un broker MQTT public ou hébergé gratuitement pour la liaison Edge → Fog ; un tunnel vers un broker local ; un nœud émulé en Python (paho-mqtt) pour les tests de sécurité, de charge ou d'anomalies en grand nombre.
+Le rejeu d'un jeu de données (public ou généré) à la place de capteurs réels, à condition de décrire sa source et sa génération.
+L'émulation sous Python du modèle de l'Edge, uniquement si son déploiement dans le simulateur est impossible, avec justification écrite et contraintes (taille, RAM, latence) respectées.
+Ce qui est obligatoire
+Le nœud Edge simulé exécute le code C/C++ (ou MicroPython) destiné à l'ESP32, et non une simple réécriture en Python.
+La liaison Edge → Fog passe par un vrai réseau MQTT (pas par un fichier partagé), et le Fog envoie ses données au Cloud par REST ou un pont MQTT.
+Chaque valeur du tableau de mesures porte une étiquette : [M] mesurée, [I] indicative (simulateur), [E] estimée par calcul, avec la méthode (F.7).
+Le rapport contient un encadré « Limites de la simulation » (gabarit en F.8).
+Sécurité des identifiants : sur un broker public, les topics sont préfixés par l'équipe (m2i2a/equipeXX/…), aucune donnée personnelle n'est publiée, et aucun mot de passe n'apparaît dans un projet Wokwi partagé publiquement (fournir un fichier de configuration dans le ZIP).
+Preuves à joindre dans 03_Simulation : captures du moniteur série, journaux du broker (mosquitto_sub -v), journaux Docker, capture réseau du simulateur et vidéo de la chaîne complète.
+F.3 Architecture de référence
+
+Figure F.1 – Chaîne complète de référence : Edge simulé, Fog et Cloud, avec le sens des données et des mises à jour du modèle.
+F.4 Relier l'Edge simulé au Fog : cinq options
+Option
+Principe
+Avantages
+Limites
+A. Broker public (ex. broker.emqx.io, broker.hivemq.com)
+L'ESP32 simulé et le service Fog se connectent au même broker public, avec des topics uniques par équipe.
+Aucune installation, gratuit, idéal pour démarrer.
+Trafic visible de tous ; pas de TLS ni d'ACL maîtrisés ; broker parfois indisponible.
+B. Broker hébergé gratuit (offre gratuite d'un service MQTT cloud, ex. HiveMQ Cloud ou EMQX Cloud)
+Un compte gratuit donne un broker privé avec identifiants et TLS ; l'ESP32 s'y connecte via une connexion sécurisée (WiFiClientSecure).
+Sécurité démontrable (TLS, authentification) sans installation.
+Quotas et conditions à vérifier à la date du projet ; certificat à configurer.
+C. Mosquitto local + tunnel (ex. ngrok)
+Mosquitto tourne en Docker sur le PC ; un tunnel TCP expose le port 1883 à une adresse publique que Wokwi atteint.
+Broker totalement maîtrisé (ACL, mots de passe).
+Compte requis ; adresse changeante sur l'offre gratuite ; conditions à vérifier.
+D. Passerelle privée Wokwi
+L'ESP32 simulé accède au PC avec le nom host.wokwi.internal.
+Simple et privé, tout reste en local.
+Réservée aux abonnés payants de Wokwi ; utilisable si un membre ou l'établissement dispose d'un abonnement.
+E. Nœud émulé en Python
+Un script paho-mqtt joue le rôle du nœud et publie vers le Mosquitto local.
+Tests de sécurité (TLS, ACL), de charge et de coupure sans limite.
+Complète le nœud Wokwi sans le remplacer.
+Stratégie recommandée. Pour la démonstration, utilisez l'option A ou B avec le nœud Wokwi. Pour l'exigence de sécurité (E5), configurez votre propre Mosquitto avec mots de passe et ACL (option C ou E) ou utilisez le TLS de l'option B, et prouvez-le par des captures et des journaux.
+F.5 Pas à pas : de l'Edge au Cloud
+Étape 1 – Edge : le projet Wokwi (ESP32)
+Créer un projet ESP32 dans Wokwi avec les bibliothèques PubSubClient et ArduinoJson. 
+Structure minimale : une tâche d'acquisition, une file, une tâche de communication (la tâche d'inférence TinyML de F.6 s'insère entre les deux).
+#include &lt;WiFi.h&gt;
+#include &lt;PubSubClient.h&gt;
+#include &lt;ArduinoJson.h&gt;
+ 
+const char* MQTT_HOST = "broker.emqx.io";   // options A à D de F.4
+const int   MQTT_PORT = 1883;
+const char* TOPIC = "m2i2a/equipe07/edge/capteurs";
+WiFiClient net; PubSubClient mqtt(net);
+QueueHandle_t q;                             // file entre les tâches
+ 
+void taskAcq(void*) {                        // tâche 1 : acquisition
+  for (;;) {
+    float v[3] = { readTemp(), readHum(), readVib() };  // à écrire
+    xQueueSend(q, v, 0);
+    vTaskDelay(pdMS_TO_TICKS(1000));
+  }
+}
+void taskCom(void*) {                        // tâche 3 : publication
+  float v[3]; char buf[160];
+  for (;;) {
+    if (!mqtt.connected()) mqtt.connect("esp32-equipe07-edge");
+    if (xQueueReceive(q, v, pdMS_TO_TICKS(500))) {
+      JsonDocument d; d["t"] = v[0]; d["h"] = v[1];
+      d["vib"] = v[2]; d["ts"] = millis();
+      serializeJson(d, buf); mqtt.publish(TOPIC, buf);
+    }
+    mqtt.loop();
+  }
+}
+void setup() {
+  WiFi.begin("Wokwi-GUEST", "", 6);          // canal 6 : connexion rapide
+  while (WiFi.status() != WL_CONNECTED) delay(100);
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  q = xQueueCreate(8, sizeof(float) * 3);
+  xTaskCreate(taskAcq, "acq", 4096, NULL, 2, NULL);
+  xTaskCreate(taskCom, "com", 6144, NULL, 1, NULL);
+}
+void loop() { vTaskDelay(portMAX_DELAY); }
+
+Étape 2 – Fog : VM Linux ou WSL2 avec Docker
+Trois conteneurs : le broker Mosquitto, Node-RED (flux et tableau de bord local) et un service d'inférence Python. Fichier docker-compose.yml :
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: ["./mosquitto/config:/mosquitto/config"]
+  nodered:
+    image: nodered/node-red
+    ports: ["1880:1880"]
+    volumes: ["nodered_data:/data"]
+  fog:
+    build: ./fog              # service d'inférence Python
+    depends_on: [mosquitto]
+    environment:
+      CLOUD_URL: https://adresse-de-votre-cloud/api/mesures
+volumes:
+  nodered_data:
+
+Sécurisation du broker (exigence E5) : fichier mosquitto.conf, puis création des utilisateurs avec la commande mosquitto_passwd.
+
+
+
+# mosquitto/config/mosquitto.conf
+listener 1883
+allow_anonymous false
+password_file /mosquitto/config/passwd
+acl_file /mosquitto/config/acl
+ 
+# mosquitto/config/acl
+user edge07
+topic write m2i2a/equipe07/edge/#
+topic read  m2i2a/equipe07/fog/#
+user fog07
+topic readwrite m2i2a/equipe07/#
+
+Service d'inférence du Fog (fog/service.py) : il reçoit les mesures, applique le modèle, publie le résultat et transmet au Cloud.
+import os, json, joblib, requests
+import paho.mqtt.client as mqtt
+model = joblib.load("model_fog.joblib")
+CLOUD_URL = os.environ["CLOUD_URL"]
+ 
+def on_message(c, userdata, msg):
+    d = json.loads(msg.payload)
+    y = int(model.predict([[d["t"], d["h"], d["vib"]]])[0])
+    c.publish("m2i2a/equipe07/fog/resultats",
+              json.dumps({"ts": d["ts"], "y": y}))
+    requests.post(CLOUD_URL, json={**d, "y": y}, timeout=5)
+ 
+cli = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+cli.username_pw_set("fog07", os.environ["MQTT_PASSWORD"])
+cli.on_message = on_message
+cli.connect("mosquitto", 1883)
+cli.subscribe("m2i2a/equipe07/edge/#")
+cli.loop_forever()
+
+Étape 3 – Cloud : API, base de données et entraînement
+Le Cloud peut être une seconde machine virtuelle (VirtualBox, WSL2) distincte du Fog, ou une offre gratuite d'un fournisseur cloud (à vérifier à la date du projet). Google Colab convient à l'entraînement, mais ne fournit pas d'adresse stable pour recevoir des données : dans ce cas, le Cloud lit un export de la base. Exemple d'API (lancer avec uvicorn cloud:app --host 0.0.0.0 --port 8000) :
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+import sqlite3, json
+ 
+app = FastAPI()
+db = sqlite3.connect("cloud.db", check_same_thread=False)
+db.execute("CREATE TABLE IF NOT EXISTS mesures(ts INT, payload TEXT)")
+ 
+@app.post("/api/mesures")
+def recevoir(m: dict):
+    db.execute("INSERT INTO mesures VALUES (?, ?)", (m["ts"], json.dumps(m)))
+    db.commit()
+    return {"ok": True}
+ 
+@app.get("/api/modele/latest")
+def modele():
+    return FileResponse("models/model_fog_latest.joblib")
+
+Étape 4 – Boucle de retour : mise à jour du modèle
+Le Cloud ré-entraîne et dépose la nouvelle version de modèle ; le Fog la télécharge par REST (GET /api/modele/latest) et recharge son service.
+Pour l'Edge, une mise à jour OTA complète n'est pas exigée en simulation. On la simule : le Fog publie sur le topic …/edge/commande/modele un message conservé (retained) contenant les nouveaux paramètres (seuils, coefficients d'un petit modèle) que l'Edge applique à sa réception.
+Étape 5 – Vérifier et conserver les preuves
+Edge : moniteur série de Wokwi montrant la connexion et chaque publication.
+Fog : commande mosquitto_sub -v -t "m2i2a/equipe07/#" et journaux Docker (docker compose logs).
+Cloud : appel de l'API (curl ou navigateur) montrant les mesures reçues et la version du modèle servie.
+F.6 TinyML au niveau Edge en simulation
+Oui, c'est faisable, par deux voies de difficulté croissante. Dans les deux cas, le modèle tourne dans le simulateur sous forme de code embarqué réel ; seul son chronométrage n'est pas fiable (voir F.7).
+Voie
+Outils
+Où l'exécuter
+Quand la choisir
+1. Modèle classique exporté en C
+scikit-learn (arbre de décision, forêt aléatoire de petite taille, régression logistique, SVM) puis micromlgen ou emlearn pour générer un fichier .h.
+Éditeur web de Wokwi, sans installation.
+Voie recommandée pour tous : légère, fiable, compatible avec le navigateur.
+2. Réseau de neurones quantifié
+Keras ou TensorFlow, conversion TensorFlow Lite en int8, tableau C ; bibliothèque TensorFlow Lite for Microcontrollers ; ou Edge Impulse (bibliothèque Arduino générée).
+VS Code avec PlatformIO et l'extension Wokwi (ou wokwi-cli) : compilation plus lourde que dans le navigateur. Licence gratuite de l'extension à demander (à vérifier).
+Équipes visant l'innovation, un article ou un PFE sur l'IA embarquée.
+Pour Edge Impulse, la documentation indique des sketches testés avec le cœur Arduino-ESP32 en version 2.0.4 : fixer cette version dans le projet PlatformIO en cas d'erreur de compilation. Des exemples publics d'inférence Edge Impulse exécutés dans Wokwi existent (composant Espressif de l'Edge Impulse inference SDK) et peuvent servir de point de départ.
+Voie 1 – de scikit-learn au sketch Wokwi
+# Python (PC ou Colab) : entraînement puis export en C
+from sklearn.ensemble import RandomForestClassifier
+from micromlgen import port
+clf = RandomForestClassifier(n_estimators=8, max_depth=6)
+clf.fit(X_train, y_train)
+open("model.h", "w").write(port(clf))   # à copier dans le projet Wokwi
+ 
+// Arduino (Wokwi) : inférence sur le nœud Edge
+#include "model.h"
+Eloquent::ML::Port::RandomForest clf;
+float x[3] = { t, h, vib };
+int y = clf.predict(x);                   // 0 = normal, 1 = anomalie
+
+Voie 2 – du réseau de neurones au tableau C
+import tensorflow as tf
+conv = tf.lite.TFLiteConverter.from_keras_model(model)
+conv.optimizations = [tf.lite.Optimize.DEFAULT]
+conv.representative_dataset = lambda: (
+    [x[None, :].astype("float32")] for x in X_train[:200])
+conv.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+conv.inference_input_type = tf.int8
+conv.inference_output_type = tf.int8
+open("model.tflite", "wb").write(conv.convert())
+# puis, dans un terminal : xxd -i model.tflite &gt; model_data.h
+
+Régler la taille de la zone de travail (tensor arena) par essais, puis lire la valeur réellement utilisée dans le code (arena_used_bytes() de l'interpréteur).
+Ordres de grandeur : une carte ESP32 offre environ 520 Ko de RAM ; viser un modèle de moins de 100 Ko et une zone de travail de moins de 60 Ko.
+Contrôle de cohérence obligatoire : le modèle quantifié exécuté sur le PC et celui exécuté dans le simulateur, alimentés par les mêmes entrées, doivent donner les mêmes sorties (à la tolérance de quantification près).
+Alimenter l'Edge avec des données réalistes : le rejeu du jeu de test
+Plutôt que de régler des curseurs à la main, générez depuis Python un fichier test_data.h contenant le jeu de test (entrées et étiquettes) ; le nœud simulé le rejoue et calcule sa propre précision. C'est une mesure fonctionnelle réelle, reproductible par le jury.
+#define NS 500                      // nombre d'échantillons de test
+#define NF 3                        // nombre de caractéristiques
+const float   X_TEST[NS][NF] PROGMEM = { /* généré par Python */ };
+const uint8_t Y_TEST[NS]     PROGMEM = { /* généré par Python */ };
+ 
+int ok = 0;
+for (int i = 0; i &lt; NS; i++) {
+  float x[NF]; memcpy_P(x, X_TEST[i], sizeof(x));
+  ok += (clf.predict(x) == pgm_read_byte(&amp;Y_TEST[i]));
+}
+Serial.printf("Precision sur l'Edge : %.3f (N=%d)\n", (float)ok / NS, NS);
+
+F.7 Quelles mesures faire en simulation, et avec quelle fiabilité
+Métrique
+Comment la mesurer en simulation
+Étiquette
+Précision, rappel, F1 sur l'Edge
+Rejeu du jeu de test dans le simulateur ; comparaison avec le résultat sur PC.
+[M] mesurée
+Taille du modèle et Flash
+Taille du fichier modèle et sortie de compilation.
+[M] mesurée
+RAM
+Sortie de compilation (mémoire statique) et zone de travail utilisée par TensorFlow Lite Micro.
+[M] mesurée
+Temps d'inférence (ms)
+micros() autour de l'appel dans le simulateur ; ou mesure sur PC puis conversion à partir du nombre d'opérations et de la fréquence de 240 MHz, avec hypothèses écrites.
+[I] indicative
+Latence aller-retour
+L'Edge publie, le Fog répond ; l'Edge mesure l'écart avec sa seule horloge. Au moins 100 répétitions, moyenne et écart-type.
+[M] pour la partie réseau et Fog ; [I] pour l'Edge
+Volume de données transmis
+Taille des messages × fréquence, ou capture réseau du simulateur.
+[M] mesurée
+Robustesse
+Arrêt volontaire du broker (docker stop) ou du Wi-Fi ; observation de la reconnexion et des messages perdus.
+[M] mesurée
+Énergie (mAh par jour)
+Calcul : courant actif × durée active + courant de veille × durée de veille, à partir des fiches techniques de l'ESP32 (références citées).
+[E] estimée
+Coût (DA)
+Prix catalogue ou devis du matériel et de l'infrastructure.
+[E] estimée
+F.8 Gabarit de l'encadré « Limites de la simulation » (à inclure dans le rapport)
+Hypothèses : ce qui a été simulé ou rejoué (capteurs, réseau, charge) et sa source.
+Étiquetage : quelles mesures sont [M], [I] ou [E], et pourquoi.
+Écarts attendus : comment les résultats pourraient différer sur du matériel réel (temps d'inférence, énergie, bruit des capteurs, qualité du réseau).
+Menaces à la validité : jeu de données synthétique, répétitions limitées, broker public partagé, etc.
+Passage au réel : les étapes pour porter le projet sur un ESP32 réel (hors périmètre, mais attendues dans les perspectives).
+F.9 Problèmes fréquents et solutions
+Symptôme
+Cause probable et solution
+La connexion MQTT échoue
+Identifiant de client déjà utilisé : le rendre unique par équipe. Mauvais port (1883 sans TLS, 8883 avec TLS). Broker public indisponible : en essayer un autre.
+Le Wi-Fi simulé met longtemps à se connecter
+Utiliser WiFi.begin("Wokwi-GUEST", "", 6) pour fixer le canal 6.
+La simulation est lente ou semble figée
+Mettre un delay(1) dans la boucle, réduire la fréquence d'échantillonnage et limiter les affichages sur le moniteur série.
+La compilation TinyML est trop longue ou manque de mémoire
+Réduire le modèle (moins de couches, moins d'arbres) ou passer à VS Code avec PlatformIO.
+Le certificat TLS est refusé
+Fournir le certificat de l'autorité (setCACert). L'option setInsecure() n'est tolérée que pour un test, à déclarer dans le rapport.
+Le Fog ne reçoit rien
+Vérifier le préfixe des topics, les droits de l'ACL, le réseau Docker et le pare-feu de la VM.
+L'adresse du tunnel change à chaque lancement
+La placer dans une variable de configuration plutôt que dans le code.

@@ -1,0 +1,46 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: eq09_mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      # 8883 est exclu/occupé sur cet hôte Windows -> mappe sur 18883
+      - "18883:8883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  fog-service:
+    build: ./fog_service
+    container_name: eq09_fog_service
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      - MQTT_HOST=mosquitto
+      - MQTT_PORT=1883
+      - MQTT_USER=fog09
+      - MQTT_PASS=${FOG_MQTT_PASS:-FogPass09!}
+      - MQTT_USE_TLS=false
+      - CLOUD_URL=${CLOUD_URL:-http://host.docker.internal:8000}
+      - DB_PATH=/data/fog_battery.db
+      - SCENARIO=${SCENARIO:-S2}
+    volumes:
+      - ./data:/data
+      - ./models:/models
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: eq09_nodered
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+
+volumes:
+  nodered_data:

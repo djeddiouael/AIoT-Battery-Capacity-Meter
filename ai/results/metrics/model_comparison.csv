@@ -1,0 +1,4 @@
+model,role,MAE,RMSE,R2,acc_etat,f1_macro
+linear_regression,reference_simple,7.995,9.729,0.574,0.7708,0.6865
+random_forest,baseline,7.756,9.812,0.5667,0.7792,0.6047
+mlp,advanced,7.664,9.617,0.5837,0.7708,0.625

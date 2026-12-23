@@ -1,0 +1,11 @@
+# Broker MQTT de test local (amqtt) - Equipe 09
+# ATTENTION : anonymous + aucun ACL. Usage EXCLUSIF pour les tests locaux
+# de developpement quand Docker/Mosquitto n'est pas disponible.
+# Pour la demonstration et la preuve E5, utiliser fog/mosquitto (passwd+ACL+TLS).
+listeners:
+  default:
+    type: tcp
+    bind: 0.0.0.0:1883
+plugins:
+  amqtt.plugins.authentication.AnonymousAuthPlugin:
+    allow_anonymous: true

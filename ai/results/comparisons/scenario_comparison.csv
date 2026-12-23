@@ -1,0 +1,17 @@
+scenario,metric,value,unit,label,source
+S1_cloud,mae_soh,7.664,points,M,test_set_240
+S2_fog,mae_soh,7.664,points,M,test_set_240
+S3_edge,mae_soh,7.676,points,M,test_set_240_int8
+S1_cloud,model_size,80378,bytes,M,model_cloud.joblib
+S2_fog,model_size,80378,bytes,M,model_fog.joblib
+S3_edge,model_size,3300,bytes approx,M,poids_int8+biais+scaler
+S1_cloud,inference_latency,0.177,ms,M_PC,pipeline_predict
+S2_fog,inference_latency,0.177,ms,M_PC,pipeline_predict
+S3_edge,inference_latency,0.0167,ms,M_PC_mirror,int8_numpy_same_ops
+S3_edge,inference_latency_esp32,<1,ms,E,240MHz_estimate
+S1_cloud,network_uplink,8160,bytes_per_min,E,136B*60 + fenetre
+S2_fog,network_uplink,8160,bytes_per_min,E,idem vers fog seulement
+S3_edge,network_uplink,8160,bytes_per_min,E,tel + edge/soh 102B une fois
+S1_cloud,robustness_offline,none,-,M_architecture,depend_du_cloud
+S2_fog,robustness_offline,buffered,-,M_architecture,sqlite_synced
+S3_edge,robustness_offline,full,-,M_architecture,inference_locale

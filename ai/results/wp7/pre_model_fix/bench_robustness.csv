@@ -1,0 +1,6 @@
+scenario,metric,value,seq
+robustness,broker_killed,1,-1
+robustness,msgs_published_during_cut,5,-1
+robustness,recovery_time_s,30.07,-1
+robustness,soh_received_after_recovery,5,-1
+robustness,soh_received_before_cut,0,-1
