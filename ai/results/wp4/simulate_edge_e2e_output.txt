@@ -1,0 +1,16 @@
+[Test 1] Connexion anonyme (doit etre refusee)...
+   -> Resultat code retour : [ReasonCode(Connack, 'Not authorized'), ReasonCode(Connack, 'Not authorized')]
+[Test 2] Simulation Edge authentifiee (edge09) sur localhost:1883...
+   -> Connecte avec rc=Success
+   -> Publie telemetrie seq=1 v=4.135V q=0.139mAh
+   -> Publie telemetrie seq=2 v=4.12V q=0.278mAh
+   -> Publie telemetrie seq=3 v=4.105V q=0.417mAh
+   -> Publie telemetrie seq=4 v=4.09V q=0.556mAh
+   -> Publie telemetrie seq=5 v=4.075V q=0.695mAh
+   -> Publie telemetrie seq=6 v=4.06V q=0.834mAh
+   -> Publie telemetrie seq=7 v=4.045V q=0.973mAh
+   -> Publie telemetrie seq=8 v=4.03V q=1.112mAh
+   -> Publie telemetrie seq=9 v=4.015V q=1.251mAh
+   -> Publie telemetrie seq=10 v=4.0V q=1.39mAh
+   -> Publie fenetre 180s
+   -> Publie edge/soh S3 soh_pct=0.03

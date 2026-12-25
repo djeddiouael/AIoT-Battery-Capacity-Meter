@@ -10,7 +10,10 @@ from pydantic import BaseModel
 
 app = FastAPI(title="Equipe 09 - Battery Capacity Meter Cloud API", version="1.0.0")
 
-DB_PATH = os.getenv("CLOUD_DB_PATH", "./cloud_battery.db")
+DB_PATH = os.getenv(
+    "CLOUD_DB_PATH",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "cloud_battery.db"),
+)
 MODELS_DIR = os.getenv(
     "MODELS_DIR",
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "models"),
