@@ -8,6 +8,8 @@ cloud/*.db
 *.db-*
 /cloud_battery.db
 /nul
+~$*
+reports/_a_verifier/
 **/__pycache__/
 *.pyc
 .pytest_cache/
